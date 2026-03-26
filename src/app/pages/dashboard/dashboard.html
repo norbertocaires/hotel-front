@@ -1,0 +1,26 @@
+<div class="dashboard-layout">
+  <main class="content">
+    <div class="room-grid">
+      @for (room of rooms; track room.id) {
+        <div 
+          class="room-card" 
+          [class.occupied]="room.status === 'occupied'"
+          (click)="openCheckin(room)">
+          
+          <span class="room-number">{{ room.number }}</span>
+          <span class="room-status">
+            {{ room.status === 'occupied' ? 'Ocupado' : 'Livre' }}
+          </span>
+        </div>
+      }
+    </div>
+  </main>
+
+  @if (selectedRoom) {
+    <app-checkin-modal 
+      [room]="selectedRoom" 
+      (close)="selectedRoom = null"
+      (confirm)="processCheckin($event)">
+    </app-checkin-modal>
+  }
+</div>

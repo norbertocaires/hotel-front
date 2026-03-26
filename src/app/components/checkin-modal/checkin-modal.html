@@ -1,0 +1,25 @@
+<div class="modal-overlay" (click)="close.emit()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    <header>
+      <h2>Check-in: Quarto {{ room?.number }}</h2>
+      <button class="close-btn" (click)="close.emit()">×</button>
+    </header>
+
+    <div class="modal-body">
+      <div class="field">
+        <label>Nome do Hóspede</label>
+        <input type="text" [(ngModel)]="checkinData.guestName" placeholder="Ex: Norberto Jr">
+      </div>
+      
+      <div class="field">
+        <label>Quantidade de Diárias</label>
+        <input type="number" [(ngModel)]="checkinData.days" min="1">
+      </div>
+    </div>
+
+    <footer>
+      <button class="btn-cancel" (click)="close.emit()">Cancelar</button>
+      <button class="btn-confirm" (click)="onConfirm()">Confirmar Check-in</button>
+    </footer>
+  </div>
+</div>

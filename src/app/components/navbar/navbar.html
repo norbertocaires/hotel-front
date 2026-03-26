@@ -1,0 +1,27 @@
+<header class="navbar">
+  <div class="logo">Hotel Santa Rita</div>
+  
+  <nav class="menu">
+    <a routerLink="/dashboard" routerLinkActive="active">Mapa de Quartos</a>
+    <a routerLink="/reservas" routerLinkActive="active">Reservas</a>
+    <a routerLink="/financeiro" routerLinkActive="active">Financeiro</a>
+  </nav>
+
+  <div class="user-actions">
+    <span>Olá, {{userName}}</span>
+    
+    <div class="dropdown-container">
+      <button class="settings-btn" (click)="toggleMenu()" title="Configurações">
+        <i class="gear-icon">⚙️</i>
+      </button>
+
+      @if (menuAberto) {
+        <div class="dropdown-menu">
+          <button (click)="router.navigate(['/profile'])">👤 Minha Conta</button>
+          <div class="divider"></div>
+          <button class="logout-item" (click)="logout()">🚪 Sair</button>
+        </div>
+      }
+    </div>
+  </div>
+</header>
